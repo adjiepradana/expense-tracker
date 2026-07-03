@@ -1,0 +1,457 @@
+/* ==========================================================================
+   1. RESET & INITIAL VARIABLE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --bg-color: #f4f7f6;
+    --primary-color: #4f46e5; /* Indigo Modern */
+    --primary-hover: #4338ca;
+    --text-dark: #1f2937;
+    --text-muted: #6b7280;
+    --success-color: #10b981; /* Hijau Emerald */
+    --danger-color: #ef4444;  /* Merah Coral */
+    --white: #ffffff;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    padding-bottom: 40px;
+}
+
+/* Container Base */
+.container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   2. HEADER SECTION
+   ========================================================================== */
+header {
+    background: linear-gradient(135deg, var(--primary-color), #7c3aed);
+    color: var(--white);
+    padding: 40px 0 60px 0;
+    text-align: center;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+}
+
+.container-header .header-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.header-logo h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.wallet-icon {
+    width: 28px;
+    height: 28px;
+}
+
+header p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    font-weight: 300;
+}
+
+/* ==========================================================================
+   3. BALANCE SECTION
+   ========================================================================== */
+.balance-section {
+    margin-top: -30px;
+    margin-bottom: 24px;
+}
+
+.container-balance {
+    max-width: 500px; /* Lebih ramping untuk fokus ke saldo */
+}
+
+.balance-content {
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+.balance-content h2 {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+#moneyBalance {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   4. SUMMARY SECTION (PEMASUKAN & PENGELUARAN)
+   ========================================================================== */
+.summary-section {
+    margin-bottom: 32px;
+}
+
+.container-summary {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.card-summary {
+    background: var(--white);
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: var(--transition);
+}
+
+.card-summary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.icon-summary {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+/* Styling spesifik Pemasukan (Hijau) */
+.card-summary:has(.pemasukan) .icon-summary {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success-color);
+    transform: rotate(180deg); /* Menghadap ke bawah karena uang masuk */
+}
+
+.card-summary:has(.pemasukan) span {
+    color: var(--success-color);
+}
+
+/* Styling spesifik Pengeluaran (Merah) */
+.card-summary:has(.pengeluaran) .icon-summary {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--danger-color); /* Tetap menghadap ke atas/keluar */
+}
+
+.card-summary:has(.pengeluaran) span {
+    color: var(--danger-color);
+}
+
+.summary-text h3 {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.summary-text span {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   5. MAIN SECTION (FORM & LIST)
+   ========================================================================== */
+.container-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+.card-form, .card-list {
+    background: var(--white);
+    padding: 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.card-form h2, .card-list h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    position: relative;
+    padding-bottom: 8px;
+}
+
+/* Garis bawah estetik untuk judul */
+.card-form h2::after, .card-list h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+/* Form Group & Input */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--text-dark);
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    background-color: #f9fafb;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--primary-color);
+    background-color: var(--white);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* Button */
+.btn-form {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.btn-form:hover {
+    background-color: var(--primary-hover);
+}
+
+.icon-plus {
+    width: 18px;
+    height: 18px;
+}
+
+/* ==========================================================================
+   6. TRANSACTION RIWAYAT / LIST ITEM
+   ========================================================================== */
+.list-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Class ini nantinya perlu kamu inject via JavaScript saat membuat list item */
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border-left: 5px solid #d1d5db; /* Default border */
+    transition: var(--transition);
+}
+
+.transaction-item:hover {
+    transform: translateX(4px);
+    background: #f3f4f6;
+}
+
+/* Logika warna border list item (bisa diatur via JS kamu nanti) */
+.transaction-item.pemasukan-item {
+    border-left-color: var(--success-color);
+}
+
+.transaction-item.pengeluaran-item {
+    border-left-color: var(--danger-color);
+}
+
+.item-info .item-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.item-info .item-date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.item-amount {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.item-amount.plus { color: var(--success-color); }
+.item-amount.minus { color: var(--danger-color); }
+
+
+/* ==========================================================================
+   7. RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+
+/* Tablet & Layar Menengah (Lebih dari 600px) */
+@media (min-width: 600px) {
+    .container-summary {
+        grid-template-columns: 1fr 1fr; /* Membagi ringkasan jadi 2 kolom */
+    }
+}
+
+/* Desktop (Lebih dari 850px) */
+@media (min-width: 850px) {
+    header {
+        padding: 60px 0 80px 0;
+    }
+    
+    .header-logo h1 {
+        font-size: 2.2rem;
+    }
+
+    .container-main {
+        grid-template-columns: 1fr 1.2fr; /* Membagi Form (kiri) dan History (kanan) */
+        align-items: start;
+    }
+}
+
+/* Container Utama untuk Item Transaksi */
+.transaction-item {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Container Utama */
+.transaction-item {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Layout Flexbox Utama */
+.transaction-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+/* Bungkus Ikon + Teks di sebelah kiri */
+.transaction-info-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+}
+
+/* Detail Teks (Judul & Tipe) */
+.transaction-info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.transaction-info h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.transaction-info p {
+    margin: 0;
+    font-size: 12px;
+    color: #718096;
+    text-transform: uppercase;
+}
+
+/* Nominal / Amount */
+.transaction-info span {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a202c;
+    white-space: nowrap;
+}
+
+/* Styling Ikon Lucide */
+.transaction-item [data-lucide="circle-arrow-up"] {
+    color: #38a169;
+    background-color: #f0fff4;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.transaction-item [data-lucide="circle-arrow-down"] {
+    color: #e53e3e;
+    background-color: #fff5f5;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+/* --- MEDIA QUERY UNTUK RESPONSIF (Layar HP < 480px) --- */
+@media (max-width: 480px) {
+    .transaction-info {
+        flex-direction: column; /* Mengubah susunan menjadi vertikal */
+        align-items: flex-start; /* Meratakan konten ke kiri */
+        gap: 12px;
+    }
+
+    .transaction-info-left {
+        width: 100%;
+    }
+
+    .transaction-info span {
+        align-self: flex-end; /* Memindahkan nominal ke kanan bawah */
+        font-size: 18px; /* Sedikit memperbesar angka di HP agar jelas */
+    }
+
+}
